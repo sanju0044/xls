@@ -1,0 +1,8 @@
+streamlit
+easyocr
+PyMuPDF
+opencv-python-headless
+numpy
+pandas
+pillow
+openpyxl

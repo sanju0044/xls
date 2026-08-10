@@ -1,6 +1,6 @@
 streamlit
 easyocr
-PyMuPDF
+pymupdf
 opencv-python-headless
 numpy
 pandas

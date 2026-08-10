@@ -7,7 +7,6 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 import json
-import pymupdf
 from PIL import Image
 
 st.set_page_config(page_title="Invoice Item Extractor", layout="wide")
@@ -15,7 +14,8 @@ st.title("🧾 Complete Invoice Extractor (With Bill No & Date)")
 
 @st.cache_resource
 def load_ocr():
-    return easyocr.Reader(['en'], gpu=False)
+    # quantize=True se EasyOCR 50% kam RAM use karega aur Streamlit crash nahi hoga
+    return easyocr.Reader(['en'], gpu=False, quantize=True)
 
 reader = load_ocr()
 
@@ -91,7 +91,7 @@ def preprocess_image_for_ocr(pil_img):
     img_bgr = cv2.cvtColor(img_np, cv2.COLOR_RGB2BGR)
 
     h_orig, w_orig = img_bgr.shape[:2]
-    target_w = 2400
+    target_w = 1800
     scale = target_w / float(w_orig)
     img_resized = cv2.resize(img_bgr, (target_w, int(h_orig * scale)), interpolation=cv2.INTER_CUBIC)
 

@@ -7,6 +7,7 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 import json
+import pymupdf as fitz
 from PIL import Image
 
 st.set_page_config(page_title="Invoice Item Extractor", layout="wide")

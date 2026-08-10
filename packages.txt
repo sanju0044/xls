@@ -4,3 +4,7 @@ libgomp1
 libsm6
 libxext6
 libxrender-dev
+
+git add packages.txt
+git commit -m "Add system dependencies for OpenCV and EasyOCR"
+git push origin main
